@@ -51,6 +51,8 @@ Para habilitar a coleta, configure `GEM_ACCESS_OPENVPN_LAB_ENABLED=true` no `.en
 
 Essa integração é deliberadamente específica a este laboratório e não deve ser usada em produção. Logs e endereços de rede são dados operacionais; mantenha o SQLite e o perfil do cliente apenas localmente.
 
+O Docker Compose não executa o coletor: ele roda a API em modo de produção e não tem acesso ao Vagrant do hospedeiro. Para testar o laboratório, execute a API diretamente no hospedeiro em modo de desenvolvimento e abra o frontend com Live Server. Esse processo usa o SQLite local configurado em `.env`, não o volume do Compose.
+
 ## Remover o laboratório
 
 `vagrant destroy` remove a VM e os certificados gerados dentro dela. O perfil exportado no hospedeiro não é removido automaticamente; apague `data/openvpn-lab-client.ovpn` quando não precisar mais dele.

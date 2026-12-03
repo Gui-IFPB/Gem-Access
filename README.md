@@ -91,6 +91,8 @@ Este Compose é para desenvolvimento local; as portas ficam limitadas a `127.0.0
 
 O Compose cria um volume persistente para o banco SQLite. Em modo de produção, o seed cria somente a conta administrativa e não importa os registros demonstrativos. Guarde os segredos: a senha é necessária para entrar e o segredo JWT deve permanecer estável para manter válidos os tokens existentes. O volume Docker não substitui backups; para dados que precisem ser preservados, configure e teste uma rotina de cópia/restauração antes de qualquer implantação.
 
+O Compose não coleta sessões do laboratório OpenVPN: o coletor usa o Vagrant instalado no computador hospedeiro e não é iniciado pelo container. Para visualizar sessões reais do laboratório, siga o fluxo de desenvolvimento local acima, inicie a VM e execute a API no hospedeiro com `GEM_ACCESS_OPENVPN_LAB_ENABLED=true`; use o Live Server para abrir a interface. O banco SQLite local da API do hospedeiro é separado do volume criado pelo Compose.
+
 ### Organização do Back-end Express
 
 - `server/routes/`: define as rotas REST dos recursos.

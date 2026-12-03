@@ -13,7 +13,7 @@ services:
       GEM_ACCESS_ALLOWED_ORIGINS: ${GEM_ACCESS_ALLOWED_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
     volumes:
       - gem-access-data:/app/data
-    command: sh -c "npm run db:setup && node server/index.js"
+    command: sh -c "npm run db:migrate && npm run db:seed && node server/index.js"
     healthcheck:
       test:
         - CMD
