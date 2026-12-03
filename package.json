@@ -7,9 +7,10 @@
     "dev": "node --watch server/index.js",
     "frontend:json-server": "json-server data/db.json --port 3000",
     "test": "node --test",
+    "db:generate": "prisma generate",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "node server/seed.js",
-    "db:setup": "npm run db:migrate && npm run db:seed"
+    "db:setup": "npm run db:generate && npm run db:migrate && npm run db:seed"
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.10.1",
